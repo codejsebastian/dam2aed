@@ -1,40 +1,40 @@
-package biblioteca.modelo.dto;
+package biblioteca.modelo.entidad;
 
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "fichas", schema = "biblioteca_test")
-public class Ficha {
+@Table(name = "ejemplares", schema = "biblioteca_test")
+public class Ejemplar {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false)
     private Long id;
 
     @Column(nullable = false, unique = true, length = 200)
-    private String resumen;
+    private String codigo;
 
-    @OneToOne
-    @JoinColumn(name = "libro_id", nullable = false, unique = true)
+    @ManyToOne
+    @JoinColumn(name = "libro_id", nullable = false)
     private Libro libro;
 
-    public Ficha() {
+    public Ejemplar() {
     }
 
-    public Ficha(Long id, String resumen) {
+    public Ejemplar(Long id, String codigo) {
         this.id = id;
-        this.resumen = resumen;
+        this.codigo = codigo;
     }
 
     public Long getId() {
         return id;
     }
 
-    public String getResumen() {
-        return resumen;
+    public String getCodigo() {
+        return codigo;
     }
 
-    public void setResumen(String resumen) {
-        this.resumen = resumen;
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 
     public Libro getLibro() {
@@ -47,9 +47,9 @@ public class Ficha {
 
     @Override
     public String toString() {
-        return "Ficha{" +
+        return "Ejemplar{" +
                 "id=" + id +
-                ", resumen='" + resumen + '\'' +
+                ", codigo='" + codigo + '\'' +
                 '}';
     }
 }

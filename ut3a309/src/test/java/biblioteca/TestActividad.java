@@ -24,7 +24,7 @@ public class TestActividad {
 
     private Object llamar(String nombre, Class<?>[] tipos, Object... args) throws Throwable {
         try {
-            Class<?> clase = Class.forName("biblioteca.GestionBiblioteca");
+            Class<?> clase = Class.forName("biblioteca.modelo.servicio.GestionBiblioteca");
             Method metodo = clase.getMethod(nombre, tipos);
             return metodo.invoke(null, args);
         } catch (InvocationTargetException e) {

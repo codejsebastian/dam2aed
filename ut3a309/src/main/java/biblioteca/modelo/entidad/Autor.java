@@ -1,4 +1,4 @@
-package biblioteca.modelo.dto;
+package biblioteca.modelo.entidad;
 
 import jakarta.persistence.*;
 
@@ -16,8 +16,7 @@ public class Autor {
     public Autor() {
     }
 
-    public Autor(Long id, String nombre) {
-        this.id = id;
+    public Autor(String nombre) {
         this.nombre = nombre;
     }
 
