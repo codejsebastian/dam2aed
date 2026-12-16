@@ -20,9 +20,13 @@ public class Ejemplar {
     public Ejemplar() {
     }
 
-    public Ejemplar(Long id, String codigo) {
-        this.id = id;
+    public Ejemplar(String codigo) {
         this.codigo = codigo;
+    }
+
+    public Ejemplar(String codigo, Libro libro) {
+        this.codigo = codigo;
+        this.libro = libro;
     }
 
     public Long getId() {

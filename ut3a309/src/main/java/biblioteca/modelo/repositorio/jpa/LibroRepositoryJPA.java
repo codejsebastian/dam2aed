@@ -16,4 +16,9 @@ public class LibroRepositoryJPA implements LibroRepository {
     public void guardar(Libro libro) {
         EM.persist(libro);
     }
+
+    @Override
+    public Libro buscarPorId(Long libroId) {
+        return EM.find(Libro.class, libroId);
+    }
 }

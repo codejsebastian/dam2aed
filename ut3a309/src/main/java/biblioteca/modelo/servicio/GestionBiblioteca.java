@@ -1,6 +1,7 @@
 package biblioteca.modelo.servicio;
 
 import biblioteca.modelo.entidad.Autor;
+import biblioteca.modelo.entidad.Ejemplar;
 import biblioteca.modelo.entidad.Libro;
 import biblioteca.modelo.persistencia.JPAUtil;
 import biblioteca.modelo.repositorio.AutorRepository;
@@ -8,6 +9,7 @@ import biblioteca.modelo.repositorio.EjemplarRepository;
 import biblioteca.modelo.repositorio.FichaRepository;
 import biblioteca.modelo.repositorio.LibroRepository;
 import biblioteca.modelo.repositorio.jpa.AutorRepositoryJPA;
+import biblioteca.modelo.repositorio.jpa.EjemplarRepositoryJPA;
 import biblioteca.modelo.repositorio.jpa.LibroRepositoryJPA;
 import jakarta.persistence.EntityManager;
 
@@ -63,7 +65,30 @@ public class GestionBiblioteca {
     };
 
     public static Long crearEjemplar(String codigo, Long libroId) {
-        return 0L;
+
+        try (EntityManager em = JPAUtil.crearEntityManager()) {
+            try {
+                em.getTransaction().begin();
+
+                LibroRepository libroRepository = new LibroRepositoryJPA(em);
+                EjemplarRepository repositorio = new EjemplarRepositoryJPA(em);
+
+                Libro libro = libroRepository.buscarPorId(libroId);
+                if (libro == null) {
+                    throw new IllegalArgumentException("No existe ningún libro con id: " + libroId);
+                }
+
+                Ejemplar ejemplar = new Ejemplar(codigo, libro);
+                repositorio.guardar(ejemplar);
+                em.getTransaction().commit();
+                return ejemplar.getId();
+            } catch (Exception e) {
+                if (em.getTransaction().isActive()) {
+                    em.getTransaction().rollback();
+                }
+                throw e;
+            }
+        }
     };
 
     public static Long crearFicha(String resumen, Long libroId) {
