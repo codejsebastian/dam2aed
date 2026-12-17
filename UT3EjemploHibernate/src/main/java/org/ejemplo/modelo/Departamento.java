@@ -7,18 +7,21 @@ import java.util.Collection;
 import java.util.Objects;
 
 @Entity
-@Table(name = "departamentos", schema = "empresaorm")
+@Table(name = "departamento", schema = "empresaorm")
 public class Departamento {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 60)
+    @Column(nullable = false, length = 80)
     private String nombre;
 
     @OneToMany(mappedBy = "departamento")
     private Collection<Empleado> empleados = new ArrayList<Empleado>();
+
+    @ManyToMany(mappedBy = "departamentos")
+    private Collection<Proyecto> proyectos = new ArrayList<>();
 
     public Departamento() {
     }
@@ -49,6 +52,14 @@ public class Departamento {
 
     private void setEmpleados(Collection<Empleado> empleados) {
         this.empleados = empleados;
+    }
+
+    public Collection<Proyecto> getProyectos() {
+        return proyectos;
+    }
+
+    public void setProyectos(Collection<Proyecto> proyectos) {
+        this.proyectos = proyectos;
     }
 
     @Override

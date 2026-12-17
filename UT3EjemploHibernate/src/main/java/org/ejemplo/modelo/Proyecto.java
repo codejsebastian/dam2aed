@@ -7,18 +7,16 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 @Entity
-@Table(name = "proyectos", schema = "empresaorm")
+@Table(name = "proyecto", schema = "empresaorm")
 public class Proyecto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false)
     private Long id;
 
-    @Column(nullable = false, length = 60)
+    @Column(nullable = false, length = 100)
     private String nombre;
 
-    @Column(name = "fecha_ini", nullable = false)
-    private LocalDate fechaIni;
 
     @ManyToMany
     @JoinTable(
@@ -32,9 +30,8 @@ public class Proyecto {
     public Proyecto() {
     }
 
-    public Proyecto(String nombre, LocalDate fechaIni) {
+    public Proyecto(String nombre) {
         this.nombre = nombre;
-        this.fechaIni = fechaIni;
     }
 
     public Long getId() {
@@ -47,14 +44,6 @@ public class Proyecto {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
-    }
-
-    public LocalDate getFechaIni() {
-        return fechaIni;
-    }
-
-    public void setFechaIni(LocalDate fechaIni) {
-        this.fechaIni = fechaIni;
     }
 
     public Collection<Departamento> getDepartamentos() {
@@ -70,7 +59,7 @@ public class Proyecto {
         return "Proyecto{" +
                 "id=" + id +
                 ", nombre='" + nombre + '\'' +
-                ", fechaIni=" + fechaIni +
+                ", departamentos=" + departamentos +
                 '}';
     }
 }

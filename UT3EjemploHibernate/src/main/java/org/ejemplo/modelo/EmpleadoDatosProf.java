@@ -5,57 +5,41 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "empleados_datos_prof", schema = "empresaorm")
+@Table(name = "empleadodatosprof", schema = "empresaorm")
 public class EmpleadoDatosProf {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "num_emp", nullable = false, unique = true)
-    private Long numEmp;
-
-    @Column(nullable = false, length = 12)
-    private String categ;
+    @Column(nullable = false, length = 50)
+    private String categoria;
 
     @Column(name = "sueldo_bruto_anual", nullable = false, precision = 10, scale = 2)
     private BigDecimal sueldoBrutoAnual;
 
     @OneToOne
-    @MapsId
-    @JoinColumn(name = "id")
+    @JoinColumn(name = "id_empleado", unique = true)
     private Empleado empleado;
 
     public EmpleadoDatosProf() {
     }
 
-    public EmpleadoDatosProf(Long numEmp, String categ, BigDecimal sueldoBrutoAnual) {
-        this.numEmp = numEmp;
-        this.categ = categ;
-        this.sueldoBrutoAnual = sueldoBrutoAnual;
-    }
-
-    public EmpleadoDatosProf(Empleado empleado, Long numEmp, String categ, BigDecimal sueldoBrutoAnual) {
-        this(numEmp, categ, sueldoBrutoAnual);
+    public EmpleadoDatosProf(String categoria, BigDecimal sueldoBrutoAnual, Empleado empleado) {
         this.empleado = empleado;
+        this.categoria = categoria;
+        this.sueldoBrutoAnual = sueldoBrutoAnual;
     }
 
     public Long getId() {
         return id;
     }
 
-    public Long getNumEmp() {
-        return numEmp;
+    public String getCategoria() {
+        return categoria;
     }
 
-    public void setNumEmp(Long numEmp) {
-        this.numEmp = numEmp;
-    }
-
-    public String getCateg() {
-        return categ;
-    }
-
-    public void setCateg(String categ) {
-        this.categ = categ;
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
     }
 
     public BigDecimal getSueldoBrutoAnual() {
@@ -78,8 +62,7 @@ public class EmpleadoDatosProf {
     public String toString() {
         return "EmpleadoDatosProf{" +
                 "id=" + id +
-                ", numEmp=" + numEmp +
-                ", categ='" + categ + '\'' +
+                ", categoria='" + categoria + '\'' +
                 ", sueldoBrutoAnual=" + sueldoBrutoAnual +
                 ", empleado=" + empleado +
                 '}';

@@ -5,25 +5,21 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
-@Table(name = "empleados", schema = "empresaorm")
+@Table(name = "empleado", schema = "empresaorm")
 public class Empleado {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(nullable = false)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 9)
+    @Column(nullable = false, unique = true, length = 15)
     private String dni;
 
-    @Column(nullable = false, length = 60)
+    @Column(nullable = false, length = 100)
     private String nombre;
 
     @ManyToOne
-    @JoinColumn(name = "id_departamento", nullable = false)
+    @JoinColumn(name = "id_departamento")
     private Departamento departamento;
-
-    @OneToOne(mappedBy = "empleado")
-    private CocheEmpresa cocheEmpresa;
 
     public Empleado() {
     }
@@ -60,14 +56,6 @@ public class Empleado {
 
     public void setDepartamento(Departamento departamento) {
         this.departamento = departamento;
-    }
-
-    public CocheEmpresa getCocheEmpresa() {
-        return cocheEmpresa;
-    }
-
-    public void setCocheEmpresa(CocheEmpresa cocheEmpresa) {
-        this.cocheEmpresa = cocheEmpresa;
     }
 
     @Override
